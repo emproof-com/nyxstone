@@ -11,7 +11,8 @@ env:
 
 jobs:
   linux-llvm-15:
-    runs-on: ubuntu-latest
+    # Ubuntu 26.04 (`ubuntu-latest`) has no llvm-15 package.
+    runs-on: ubuntu-24.04
     env:
       NYXSTONE_LLVM_PREFIX: "/usr/lib/llvm-15/"
     steps:
