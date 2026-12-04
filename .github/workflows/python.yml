@@ -8,7 +8,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Ubuntu 26.04 (`ubuntu-latest`) has no llvm-15 package.
+    runs-on: ubuntu-24.04
     env:
       working-dir: ./bindings/python
       NYXSTONE_LLVM_PREFIX: "/usr/lib/llvm-15/"
