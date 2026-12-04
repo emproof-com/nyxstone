@@ -712,10 +712,11 @@ tl::expected<void, std::string> Nyxstone::assemble_impl(const std::string& assem
             // sensitivity is handled by the bkpt prepend, which makes LLVM's
             // layout-time computation correct, so it needs nothing here.)
             if (triple.isAArch64() && fixup.getTargetKind() == llvm::AArch64::fixup_aarch64_pcrel_adrp_imm21) {
-                constexpr uint64_t PAGE_SIZE { 0x1000 };
+                // Not `PAGE_SIZE`: musl's `<limits.h>` defines that name as a macro.
+                constexpr uint64_t ADRP_PAGE_SIZE { 0x1000 };
                 const uint64_t local_addr = effective_base + fixup_offset;
                 const uint64_t target_addr = effective_base + static_cast<uint64_t>(target_offset);
-                const uint64_t value = (target_addr & ~(PAGE_SIZE - 1)) - (local_addr & ~(PAGE_SIZE - 1));
+                const uint64_t value = (target_addr & ~(ADRP_PAGE_SIZE - 1)) - (local_addr & ~(ADRP_PAGE_SIZE - 1));
                 llvm::MCValue mc_value;
                 fixup.getValue()->evaluateAsRelocatable(mc_value, nullptr, &fixup);
                 backend->applyFixup(
